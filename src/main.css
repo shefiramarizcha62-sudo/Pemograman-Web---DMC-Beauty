@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  --font-primary: "Cormorant", serif;
+}
+
+
+:root {
+  --color-background: #fdf2f8; 
+  --color-primary: #e91e63;     
+  --color-accent: #f8bbd0;     
+  --color-dark: #1f2937;       
+  --color-light: #ffffff;      
+}
+
