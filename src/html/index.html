@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="main.css">
+  <!-- jQuery (untuk fetch.js) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Script untuk fetch API -->
+  <script src="../fetch.js" defer></script>
 </head>
 <body class="min-h-screen font-['Cormorant']">
 
@@ -19,10 +23,11 @@
         <!-- Logo -->
         <div class="flex items-center">
           <img 
-            src="LOGO/logo_2.png" 
-            alt="Mc" 
+            src="../LOGO/logo_2.png" 
+            alt="Logo DMC" 
             class="w-[150px] h-[50px] -ml-2"
           />
+
         </div>
 
         <!-- Desktop Navigation -->
@@ -62,7 +67,7 @@
   <section 
     id="home" 
     class="relative bg-cover bg-center bg-no-repeat h-[60vh] md:h-[80vh] lg:h-screen"
-    style="background-image: url('LOGO/hero_section_2.svg');"
+    style="background-image: url('../LOGO/hero_section_2.svg');"
   >
     <div class="absolute inset-0 bg-gradient-to-r from-pink-100/30 to-rose-100/10"></div>
   </section>
@@ -72,7 +77,7 @@
     <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
       <div class="rounded-lg overflow-hidden shadow-lg">
         <img 
-          src="LOGO/about.png"
+          src="../LOGO/about.png"
           alt="Smiling woman using skincare products"
           class="w-full"
         />
@@ -97,50 +102,70 @@
   </section>
 
   <!-- Products Section -->
-  <section id="products" class="py-20 bg-pink-50">
-    <div class="container mx-auto px-4">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">NEW LAUNCH</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-
-        <!-- Product 1 -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-          <img src="LOGO/produk_1_1.png" alt="D'MARR PARFUME" class="w-full h-56 object-cover"/>
-          <div class="p-6">
-            <h3 class="text-lg font-semibold text-gray-900">D’Marr Bloom Extrait de Parfum</h3>
-            <p class="text-pink-600 font-bold mt-2 price" data-price="1250000"></p>
-            <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
-              View More
-            </button>
-          </div>
+<section id="products" class="py-20 bg-pink-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">NEW LAUNCH</h2>
+    
+    <!-- Produk statis -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Product 1 -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img src="../LOGO/produk_1_1.png" alt="D'MARR PARFUME" class="w-full h-56 object-cover"/>
+        <div class="p-6">
+          <h3 class="text-lg font-semibold text-gray-900">D’Marr Bloom Extrait de Parfum</h3>
+          <p class="text-pink-600 font-bold mt-2 price" data-price="1250000"></p>
+          <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
+            View More
+          </button>
         </div>
+      </div>
 
-        <!-- Product 2 -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-          <img src="LOGO/Produk_2.png" alt="D'MARR SKIN" class="w-full h-56 object-cover"/>
-          <div class="p-6">
-            <h3 class="text-lg font-semibold text-gray-900">D’Marr Bloom Rose Water</h3>
-            <p class="text-pink-600 font-bold mt-2 price" data-price="390000"></p>
-            <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
-              View More
-            </button>
-          </div>
+      <!-- Product 2 -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img src="../LOGO/Produk_2.png" alt="D'MARR SKIN" class="w-full h-56 object-cover"/>
+        <div class="p-6">
+          <h3 class="text-lg font-semibold text-gray-900">D’Marr Bloom Rose Water</h3>
+          <p class="text-pink-600 font-bold mt-2 price" data-price="390000"></p>
+          <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
+            View More
+          </button>
         </div>
+      </div>
 
-        <!-- Product 3 -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-          <img src="LOGO/produk_3.png" alt="D'MARR HAIR" class="w-full h-56 object-cover"/>
-          <div class="p-6">
-            <h3 class="text-lg font-semibold text-gray-900">D’Marr Élan Bloom</h3>
-            <p class="text-pink-600 font-bold mt-2 price" data-price="2500000"></p>
-            <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
-              View More
-            </button>
-          </div>
+      <!-- Product 3 -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img src="../LOGO/produk_3.png" alt="D'MARR HAIR" class="w-full h-56 object-cover"/>
+        <div class="p-6">
+          <h3 class="text-lg font-semibold text-gray-900">D’Marr Élan Bloom</h3>
+          <p class="text-pink-600 font-bold mt-2 price" data-price="2500000"></p>
+          <button class="mt-4 bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg w-full">
+            View More
+          </button>
         </div>
-
       </div>
     </div>
-  </section>
+
+   <!-- Tombol untuk menuju halaman semua produk -->
+  <div class="text-center mt-12">
+    <button 
+      id="viewAllBtn"
+      class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg">
+      View All Products
+    </button>
+  </div>
+
+  <script>
+    document.getElementById("viewAllBtn").addEventListener("click", () => {
+      window.location.href = "./products.html"; // sesuai nama file kamu
+    });
+  </script>
+
+
+
+    <!-- Container produk hasil fetch -->
+    <div id="apiProducts" class="grid md:grid-cols-3 gap-8 mt-12"></div>
+  </div>
+</section>
 
   <!-- Script Format Harga -->
   <script>
@@ -190,7 +215,7 @@
         
         <div class="bg-white p-6 rounded-lg shadow-md">
           <div class="flex items-center mb-4">
-            <img src="LOGO/foto_1.png" alt="Customer Sarah" class="w-12 h-12 rounded-full mr-4"/>
+            <img src="../LOGO/foto_1.png" alt="Customer Sarah" class="w-12 h-12 rounded-full mr-4"/>
             <div>
               <h4 class="font-semibold text-gray-900">Sarah M.</h4>
               <p class="text-gray-500 text-sm">Verified Buyer</p>
@@ -206,7 +231,7 @@
 
         <div class="bg-white p-6 rounded-lg shadow-md">
           <div class="flex items-center mb-4">
-            <img src="LOGO/foto_2.png" alt="Customer James" class="w-12 h-12 rounded-full mr-4"/>
+            <img src="../LOGO/foto_2.png" alt="Customer James" class="w-12 h-12 rounded-full mr-4"/>
             <div>
               <h4 class="font-semibold text-gray-900">James L.</h4>
               <p class="text-gray-500 text-sm">Verified Buyer</p>
@@ -222,7 +247,7 @@
 
         <div class="bg-white p-6 rounded-lg shadow-md">
           <div class="flex items-center mb-4">
-            <img src="LOGO/foto_3.png" alt="Customer Emma" class="w-12 h-12 rounded-full mr-4"/>
+            <img src="../LOGO/foto_3.png" alt="Customer Emma" class="w-12 h-12 rounded-full mr-4"/>
             <div>
               <h4 class="font-semibold text-gray-900">Emma R.</h4>
               <p class="text-gray-500 text-sm">Verified Buyer</p>
@@ -280,7 +305,7 @@
   <footer class="bg-pink-100 text-gray-800 py-12">
     <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8">
       <div>
-        <img src="LOGO/logo_2.png" alt="D'MARR logo" class="h-8 mb-4"/>
+        <img src="../LOGO/logo_2.png" alt="D'MARR logo" class="h-8 mb-4"/>
         <p class="text-gray-400 mb-4">
           Premium natural beauty products for the modern woman who cares about her skin and the planet.
         </p>

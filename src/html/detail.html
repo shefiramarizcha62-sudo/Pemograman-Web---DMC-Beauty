@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail | DMC Beauty</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://kit.fontawesome.com/a2e0ad8d8c.js" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen font-['Cormorant'] bg-pink-50">
+
+
+  <!-- Detail Produk -->
+  <section id="productDetail" class="py-20"></section>
+
+  <script>
+    $(document).ready(function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get('code');
+
+      if (!code) {
+        $("#productDetail").html("<p class='text-center text-red-500'>Product not found.</p>");
+        return;
+      }
+
+      $.getJSON(`https://world.openbeautyfacts.org/api/v0/product/${code}.json`, function(data) {
+        const product = data.product;
+        $("#productDetail").html(`
+          <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div class="rounded-lg overflow-hidden shadow-lg bg-white">
+              <img 
+                src="${product.image_url || '../LOGO/default.png'}" 
+                alt="${product.product_name || 'Product Image'}"
+                class="w-full object-cover"
+              />
+            </div>
+            <div>
+              <h2 class="text-3xl font-bold text-pink-700 hover:text-pink-600 transition-colors mb-4">
+                ${product.product_name || 'No Name'}
+              </h2>
+              <p class="text-gray-600 mb-6">
+                ${product.generic_name || 'No description available.'}
+              </p>
+              <ul class="space-y-3 text-gray-600">
+                <li><i class="fa-solid fa-tag text-pink-500 mr-2"></i> Brand: ${product.brands || 'No Brand'}</li>
+                <li><i class="fa-solid fa-flask text-pink-500 mr-2"></i> Ingredients: ${product.ingredients_text || 'No info'}</li>
+                <li><i class="fa-solid fa-layer-group text-pink-500 mr-2"></i> Categories: ${product.categories || 'No info'}</li>
+              </ul>
+              <button 
+                onclick="window.location.href='../html/products.html'" 
+                class="mt-8 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg">
+                Back to Products
+              </button>
+            </div>
+          </div>
+        `);
+      }).fail(function() {
+        $("#productDetail").html("<p class='text-center text-red-500'>Failed to load product details.</p>");
+      });
+    });
+  </script>
+</body>
+</html>
