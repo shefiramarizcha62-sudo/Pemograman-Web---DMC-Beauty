@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | D'MARR & CO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body class="min-h-screen font-['Cormorant']">
+
+  <!-- BACKGROUND GLOBAL -->
+  <div
+    class="min-h-screen flex items-center justify-center relative bg-cover bg-center"
+    style="background-image: url('../LOGO/Login.jpeg');"
+  >
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-pink-50/90"></div>
+
+    <!-- REGISTER BOX -->
+    <div class="relative z-10 bg-white w-full max-w-md p-8 rounded-2xl shadow-lg mx-4">
+
+      <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">
+        Create Account
+      </h1>
+
+      <form id="registerForm" class="space-y-4">
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Full Name"
+          required
+          class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+        />
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email"
+          required
+          class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+        />
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+          class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+        />
+
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm Password"
+          required
+          class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+        />
+
+        <!-- TAMBAHAN: ROLE DROPDOWN -->
+        <select
+          id="role"
+          required
+          class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+        >
+          <option value="">Select Role</option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button
+          type="submit"
+          class="w-full bg-pink-600 hover:bg-pink-700 text-white py-2 rounded-lg transition"
+        >
+          Register
+        </button>
+      </form>
+
+      <p class="text-sm text-center mt-4 text-gray-700">
+        Already have an account?
+        <a href="login.html" class="text-pink-600 hover:underline">
+          Login
+        </a>
+      </p>
+
+      <p id="errorMsg" class="text-red-500 text-sm mt-3 text-center"></p>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { registerMock } from "../js/auth.js";
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirmPassword").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const role = document.getElementById("role").value;
+
+      if (password !== confirm) {
+        errorMsg.textContent = "Passwords do not match";
+        return;
+      }
+
+      // Simpan data user termasuk role ke localStorage (dummy)
+      const userData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: password, // Jangan simpan password di real app!
+        role: role
+      };
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      registerMock();
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | DMC</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/main.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Admin Navbar -->
+  <script type="module" src="../../js/admin/navbar-admin.js"></script>
+</head>
+
+<body class="min-h-screen font-['Cormorant'] bg-pink-50">
+
+  <!-- HEADER -->
+  <div id="header-admin"></div>
+  <script>
+    $("#header-admin").load("../../partials/header-admin.html");
+  </script>
+
+  <!-- ✅ GUARD ADMIN -->
+  <script type="module">
+    import { requireAdmin } from "../../js/guard.js";
+    requireAdmin();
+  </script>
+
+  <!-- DASHBOARD CONTENT -->
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-5xl">
+
+      <div class="mb-10 text-center">
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
+        <p class="text-gray-600">Overview of your store activity</p>
+      </div>
+
+      <!-- CARDS -->
+      <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+        <!-- ✅ PRODUCTS CARD (clickable) -->
+        <a href="products.html"
+           class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition
+                  border border-pink-100 hover:border-pink-300 flex items-center gap-6">
+
+          <div class="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center">
+            <i class="fa-solid fa-box text-pink-600 text-3xl"></i>
+          </div>
+
+          <div class="flex-1">
+            <h3 class="text-xl font-semibold text-gray-900 group-hover:text-pink-700 transition">
+              Total Products
+            </h3>
+            <p class="text-gray-500 text-sm mt-1">Click to manage your products</p>
+          </div>
+
+          <div class="text-right">
+            <p class="text-4xl font-bold text-pink-600" id="totalProducts">0</p>
+          </div>
+        </a>
+
+        <!-- ✅ USERS CARD (clickable) -->
+        <a href="users.html"
+           class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition
+                  border border-pink-100 hover:border-pink-300 flex items-center gap-6">
+
+          <div class="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center">
+            <i class="fa-solid fa-users text-pink-600 text-3xl"></i>
+          </div>
+
+          <div class="flex-1">
+            <h3 class="text-xl font-semibold text-gray-900 group-hover:text-pink-700 transition">
+              Total Users
+            </h3>
+            <p class="text-gray-500 text-sm mt-1">Click to manage your users</p>
+          </div>
+
+          <div class="text-right">
+            <p class="text-4xl font-bold text-pink-600" id="totalUsers">0</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="bg-white rounded-2xl shadow-md p-8 border border-pink-100">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+
+        <div class="flex flex-col md:flex-row gap-4">
+          <a href="products.html"
+             class="flex-1 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-xl text-center transition">
+            <i class="fa-solid fa-cog mr-2"></i>Manage Products
+          </a>
+
+          <a href="users.html"
+             class="flex-1 border border-pink-400 text-pink-700 hover:bg-pink-50 px-6 py-3 rounded-xl text-center transition">
+            <i class="fa-solid fa-user-gear mr-2"></i>Manage Users
+          </a>
+        </div>
+              <!-- ✅ ADMIN LIST -->
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-pink-100 mt-10">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold text-gray-900">Admin List</h2>
+
+            <a href="users.html"
+              class="text-pink-600 hover:text-pink-700 font-medium text-sm">
+              Manage Users →
+            </a>
+          </div>
+
+          <p class="text-gray-500 text-sm mb-6">
+            List of accounts with admin privileges.
+          </p>
+
+          <ul id="adminList" class="space-y-4">
+            <!-- Rendered by JS -->
+          </ul>
+        </div>
+
+
+        <p id="syncNote" class="text-sm text-gray-500 mt-4"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ✅ DASHBOARD LOGIC -->
+  <script type="module" src="../../js/admin/dashboard-admin.js"></script>
+
+  <!-- Footer -->
+  <footer class="bg-pink-100 text-gray-800 py-12 mt-12">
+    <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8">
+      <div>
+        <img src="../../LOGO/logo_2.png" alt="D'MARR logo" class="h-8 mb-4"/>
+        <p class="text-gray-400 mb-4">
+          Premium natural beauty products for the modern woman who cares about her skin and the planet.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-4">Shop</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Skincare</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Makeup</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Fragrance</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Bath & Body</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Gift Sets</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-4">Support</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-4">Newsletter</h4>
+        <p class="text-gray-400 mb-4">Subscribe to get special offers, free giveaways, and beauty tips.</p>
+        <form class="flex">
+          <input type="email" placeholder="Enter your email" class="w-full px-4 py-2 rounded-l-lg focus:outline-none"/>
+          <button class="bg-pink-600 hover:bg-pink-700 text-white px-4 rounded-r-lg">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-pink-200 mt-8 pt-6 text-center text-gray-400 text-sm">
+      © 2025 D'MARR & CO. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

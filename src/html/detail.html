@@ -4,61 +4,200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Detail | DMC Beauty</title>
+
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://kit.fontawesome.com/a2e0ad8d8c.js" crossorigin="anonymous"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- expose generatePrice to non-module script -->
+  <script type="module">
+    import { generatePrice } from "../js/utils.js";
+    window.generatePrice = generatePrice;
+  </script>
 </head>
-<body class="min-h-screen font-['Cormorant'] bg-pink-50">
 
+<body class="min-h-screen bg-pink-50 font-['Cormorant']">
 
-  <!-- Detail Produk -->
+  <!-- HEADER -->
+  <div id="header-shop"></div>
+
+  <!-- PRODUCT DETAIL -->
   <section id="productDetail" class="py-20"></section>
 
+  <!-- RENDER DETAIL -->
   <script>
-    $(document).ready(function() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const code = urlParams.get('code');
+    $(document).ready(function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");         // ✅ API product
+      const localId = params.get("localId");   // ✅ Local product
 
-      if (!code) {
-        $("#productDetail").html("<p class='text-center text-red-500'>Product not found.</p>");
-        return;
+      // ✅ helper ambil local products
+      function getLocalProducts() {
+        try {
+          return JSON.parse(localStorage.getItem("products")) || [];
+        } catch {
+          return [];
+        }
       }
 
-      $.getJSON(`https://world.openbeautyfacts.org/api/v0/product/${code}.json`, function(data) {
-        const product = data.product;
+      // ✅ helper render UI (dipakai buat API maupun LOCAL)
+      function renderDetail(product, price, type) {
         $("#productDetail").html(`
           <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-            <div class="rounded-lg overflow-hidden shadow-lg bg-white">
-              <img 
-                src="${product.image_url || '../LOGO/default.png'}" 
-                alt="${product.product_name || 'Product Image'}"
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <img
+                src="${product.image || product.image_url || "../LOGO/default.png"}"
+                alt="${product.name || product.product_name || "Product"}"
                 class="w-full object-cover"
               />
             </div>
+
             <div>
-              <h2 class="text-3xl font-bold text-pink-700 hover:text-pink-600 transition-colors mb-4">
-                ${product.product_name || 'No Name'}
+              <h2 class="text-3xl font-bold text-pink-700 mb-2">
+                ${product.name || product.product_name || "No Name"}
               </h2>
-              <p class="text-gray-600 mb-6">
-                ${product.generic_name || 'No description available.'}
+
+              <p class="text-2xl font-bold text-pink-600 mb-4">
+                Rp ${Number(price).toLocaleString("id-ID")}
               </p>
-              <ul class="space-y-3 text-gray-600">
-                <li><i class="fa-solid fa-tag text-pink-500 mr-2"></i> Brand: ${product.brands || 'No Brand'}</li>
-                <li><i class="fa-solid fa-flask text-pink-500 mr-2"></i> Ingredients: ${product.ingredients_text || 'No info'}</li>
-                <li><i class="fa-solid fa-layer-group text-pink-500 mr-2"></i> Categories: ${product.categories || 'No info'}</li>
+
+              <p class="text-gray-600 mb-6">
+                ${product.description || product.generic_name || "No description available."}
+              </p>
+
+              <ul class="space-y-3 text-gray-600 mb-8">
+                <li><i class="fa-solid fa-tag text-pink-500 mr-2"></i>
+                  Brand: ${product.brand || product.brands || "No Brand"}
+                </li>
+                <li><i class="fa-solid fa-layer-group text-pink-500 mr-2"></i>
+                  Category: ${product.category || product.categories || "No info"}
+                </li>
               </ul>
-              <button 
-                onclick="window.location.href='../html/products.html'" 
-                class="mt-8 bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg">
-                Back to Products
-              </button>
+
+              <div class="flex gap-4 flex-wrap">
+
+                <div class="flex items-center border rounded-lg overflow-hidden">
+                  <button id="qtyMinus" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 transition">−</button>
+                  <span id="qtyValue" class="px-6 py-2 font-semibold select-none">1</span>
+                  <button id="qtyPlus" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 transition">+</button>
+                </div>
+
+                <button
+                  id="addToCartBtn"
+                  class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg"
+                >
+                  Add to Cart
+                </button>
+
+                <button
+                  onclick="window.location.href='products.html'"
+                  class="text-pink-600 underline px-4 py-3"
+                >
+                  Back to Products
+                </button>
+
+              </div>
             </div>
           </div>
         `);
-      }).fail(function() {
-        $("#productDetail").html("<p class='text-center text-red-500'>Failed to load product details.</p>");
-      });
+
+        // ✅ QTY LOGIC
+        let qty = 1;
+
+        $("#qtyPlus").on("click", function () {
+          qty++;
+          $("#qtyValue").text(qty);
+        });
+
+        $("#qtyMinus").on("click", function () {
+          if (qty > 1) {
+            qty--;
+            $("#qtyValue").text(qty);
+          }
+        });
+
+        // ✅ Add to cart (API or LOCAL)
+        $("#addToCartBtn").on("click", function () {
+          addToCartHandler({
+            code: type === "api" ? (product.code || code) : `local-${product.id}`,
+            name: product.name || product.product_name || "No Name",
+            image: product.image || product.image_url || "../LOGO/default.png",
+            price: price,
+            quantity: qty
+          });
+        });
+      }
+
+      // ✅ CASE 1: API product detail
+      if (code) {
+        $.getJSON(
+          `https://world.openbeautyfacts.org/api/v0/product/${code}.json`,
+          function (data) {
+            const product = data.product;
+            const price = window.generatePrice(product.code || code);
+            renderDetail(product, price, "api");
+          }
+        ).fail(() => {
+          $("#productDetail").html(
+            "<p class='text-center text-red-500'>Failed to load product details.</p>"
+          );
+        });
+
+        return;
+      }
+
+      // ✅ CASE 2: Local product detail
+      if (localId) {
+        const localProducts = getLocalProducts();
+        const product = localProducts.find(p => String(p.id) === String(localId));
+
+        if (!product) {
+          $("#productDetail").html(
+            "<p class='text-center text-red-500'>Local product not found.</p>"
+          );
+          return;
+        }
+
+        // local price langsung pakai product.price
+        renderDetail(product, product.price, "local");
+        return;
+      }
+
+      // ✅ if none
+      $("#productDetail").html(
+        "<p class='text-center text-red-500'>Product not found.</p>"
+      );
     });
   </script>
+
+  <!-- CART HANDLER -->
+  <script type="module">
+    import { addToCart, updateCartBadge } from "../js/cart.js";
+
+    window.addToCartHandler = (product) => {
+      addToCart(product);
+      updateCartBadge();
+      alert("Added to cart!");
+    };
+  </script>
+
+  <!-- NAVBAR SHOP -->
+  <script type="module" src="../js/navbar-shop.js"></script>
+
+  <!-- AUTH GUARD -->
+  <script type="module">
+    import { protectPage } from "../js/guard.js";
+    protectPage();
+  </script>
+
 </body>
 </html>

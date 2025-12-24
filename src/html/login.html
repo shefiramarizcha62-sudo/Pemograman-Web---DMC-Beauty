@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | D'MARR & CO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body class="min-h-screen font-['Cormorant']">
+
+  <!-- BACKGROUND SELALU ADA -->
+  <div
+    class="min-h-screen relative bg-cover bg-center"
+    style="background-image: url('../LOGO/Login.jpeg');"
+  >
+    <!-- overlay biar readable -->
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-100/80 to-rose-100/60"></div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 min-h-screen grid md:grid-cols-2">
+
+      <!-- LEFT PANEL: hanya muncul saat layar md ke atas -->
+      <div class="hidden md:flex flex-col justify-center px-12">
+        <img src="../LOGO/logo_2.png" class="w-44 mb-6" alt="DMC Logo" />
+
+        <h2 class="text-4xl font-bold text-pink-700 mb-4">
+          Welcome Back
+        </h2>
+
+        <p class="text-gray-700 text-lg max-w-md">
+          Sign in to explore our curated beauty collections and continue your journey with D’Marr & Co.
+        </p>
+      </div>
+
+      <!-- RIGHT PANEL: form -->
+      <div class="flex items-center justify-center px-6 py-12">
+        <div class="bg-white/95 backdrop-blur w-full max-w-md p-8 rounded-2xl shadow-lg">
+
+          <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">
+            Sign In
+          </h1>
+
+          <form id="loginForm" class="space-y-4">
+            <input
+              id="email"
+              type="email"
+              placeholder="Email"
+              required
+              class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+            />
+
+            <input
+              id="password"
+              type="password"
+              placeholder="Password"
+              required
+              class="w-full border border-gray-200 px-4 py-2 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+            />
+
+            <button
+              type="submit"
+              class="w-full bg-pink-600 hover:bg-pink-700 text-white py-2 rounded-lg transition"
+            >
+              Login
+            </button>
+          </form>
+
+
+          <p class="text-sm text-center mt-4 text-gray-700">
+            Don’t have an account?
+            <a href="register.html" class="text-pink-600 hover:underline">
+              Register
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="../js/login.js">
+    import { loginMock } from "../js/auth.js";
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loginMock();
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

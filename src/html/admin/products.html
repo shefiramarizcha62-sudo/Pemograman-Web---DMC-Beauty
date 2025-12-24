@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Manage Products | DMC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main.css">
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script type="module" src="../../js/admin/navbar-admin.js"></script>
+</head>
+
+<body class="min-h-screen font-['Cormorant'] bg-pink-50">
+
+  <!-- HEADER -->
+  <div id="header-admin"></div>
+  <script>
+    $("#header-admin").load("../../partials/header-admin.html");
+  </script>
+
+  <!-- ✅ GUARD ADMIN -->
+  <script type="module">
+    import { requireAdmin } from "../../js/guard.js";
+    requireAdmin();
+  </script>
+
+  <!-- CONTENT -->
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-6xl">
+
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Manage Products</h1>
+
+        <a href="product-add.html"
+           class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-xl transition">
+          <i class="fa-solid fa-plus mr-2"></i>Add New Product
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-pink-100">
+        <table class="w-full table-auto">
+          <thead class="bg-pink-100">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Image</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Name</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Brand</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Category</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Price</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+              <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+
+      <p id="emptyState" class="hidden text-center text-gray-500 mt-6">
+        No products yet. Click “Add New Product” to create one.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ✅ PRODUCTS LIST LOGIC -->
+  <script type="module" src="../../js/admin/products-admin.js"></script>
+</body>
+</html>

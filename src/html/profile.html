@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile | DMC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen font-['Cormorant']">
+
+<!-- BACKGROUND -->
+<div
+  class="min-h-screen relative bg-cover bg-center"
+  style="background-image: url('../LOGO/Back_prof.jpeg');"
+>
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-pink-100/80 to-rose-100/60"></div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10">
+
+    <div class="bg-white/95 backdrop-blur w-full max-w-5xl p-8 rounded-2xl shadow-xl">
+
+      <h1 class="text-3xl font-bold mb-8 text-center text-pink-700">
+        My Profile
+      </h1>
+
+      <!-- SUCCESS ALERT -->
+      <div id="successAlert"
+           class="hidden mb-6 flex items-center justify-between
+                  bg-green-100 border border-green-200 text-green-700
+                  px-4 py-3 rounded-lg">
+        <span>Profile updated successfully ✅</span>
+        <button onclick="this.parentElement.classList.add('hidden')">
+          ✕
+        </button>
+      </div>
+
+      <!-- ================= VIEW MODE ================= -->
+      <div id="viewMode" class="grid md:grid-cols-3 gap-8">
+
+        <!-- LEFT: PHOTO -->
+        <div class="flex flex-col items-center">
+          <img
+            id="view_photo"
+            src="https://via.placeholder.com/160"
+            class="w-40 h-40 object-cover rounded-xl border mb-4 shadow"
+          />
+        </div>
+
+        <!-- RIGHT: VIEW INFO -->
+        <div class="md:col-span-2 space-y-5">
+
+          <div>
+            <p class="text-sm text-gray-500">Full Name</p>
+            <p id="view_name" class="font-medium text-gray-800"></p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Email</p>
+            <p id="view_email" class="font-medium text-gray-800"></p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Phone Number</p>
+            <p id="view_phone" class="font-medium text-gray-800"></p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Address</p>
+            <p id="view_address" class="font-medium text-gray-800"></p>
+          </div>
+
+          <div class="flex gap-4 pt-4">
+            <button
+              id="editBtn"
+              class="w-full bg-pink-600 text-white py-3 rounded-lg
+                     hover:bg-pink-700 transition font-medium"
+            >
+              Edit Profile
+            </button>
+
+            <button
+              id="logoutBtn"
+              class="w-full border border-red-400 text-red-600 py-3 rounded-lg
+                     hover:bg-red-50 transition font-medium"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= EDIT MODE ================= -->
+      <form id="editMode" class="hidden grid md:grid-cols-3 gap-8">
+
+        <!-- LEFT: PHOTO EDIT -->
+        <div class="flex flex-col items-center">
+          <img
+            id="photoPreview"
+            src="https://via.placeholder.com/160"
+            class="w-40 h-40 object-cover rounded-xl border mb-4 shadow"
+          />
+
+          <label class="text-sm text-blue-600 cursor-pointer hover:underline">
+            Change Profile Photo
+            <input
+              id="photoInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </label>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="md:col-span-2 space-y-4">
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">
+              Full Name
+            </label>
+            <input
+              id="full_name"
+              type="text"
+              class="w-full mt-1 px-4 py-2 border rounded-lg
+                     focus:ring-2 focus:ring-pink-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              disabled
+              class="w-full mt-1 px-4 py-2 border rounded-lg
+                     bg-gray-100 text-gray-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">
+              Phone Number
+            </label>
+            <input
+              id="phone"
+              type="text"
+              class="w-full mt-1 px-4 py-2 border rounded-lg
+                     focus:ring-2 focus:ring-pink-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">
+              Address
+            </label>
+            <textarea
+              id="address"
+              rows="3"
+              class="w-full mt-1 px-4 py-2 border rounded-lg
+                     focus:ring-2 focus:ring-pink-400 outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex gap-4 pt-4">
+            <button
+              type="submit"
+              class="w-full bg-pink-600 text-white py-3 rounded-lg
+                     hover:bg-pink-700 transition font-medium"
+            >
+              Save Changes
+            </button>
+
+            <button
+              type="button"
+              id="cancelEdit"
+              class="w-full border border-gray-400 py-3 rounded-lg
+                     hover:bg-gray-100 transition font-medium"
+            >
+              Cancel
+            </button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { requireAuth } from "../js/guard.js";
+  requireAuth();
+</script>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+  // ====== GUARD LOGIN ======
+  const activeUser = localStorage.getItem("activeUser");
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+  if (!activeUser || isLoggedIn !== "true") {
+    alert("Please login first!");
+    window.location.href = "index.html";
+  }
+
+  // ✅ KEY PROFILE PER USER
+  const STORAGE_KEY = `user_profile_${activeUser}`;
+
+  const viewMode   = document.getElementById("viewMode");
+  const editMode   = document.getElementById("editMode");
+  const editBtn    = document.getElementById("editBtn");
+  const cancelBtn  = document.getElementById("cancelEdit");
+  const logoutBtn  = document.getElementById("logoutBtn");
+
+  const successAlert = document.getElementById("successAlert");
+
+  // view elements
+  const viewName   = document.getElementById("view_name");
+  const viewEmail  = document.getElementById("view_email");
+  const viewPhone  = document.getElementById("view_phone");
+  const viewAddr   = document.getElementById("view_address");
+  const viewPhoto  = document.getElementById("view_photo");
+
+  // edit inputs
+  const inputName  = document.getElementById("full_name");
+  const inputEmail = document.getElementById("email");
+  const inputPhone = document.getElementById("phone");
+  const inputAddr  = document.getElementById("address");
+
+  const photoInput = document.getElementById("photoInput");
+  const photoPreview = document.getElementById("photoPreview");
+
+  // Load data
+  function loadProfile() {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      full_name: "Guest User",
+      email: activeUser, // ✅ paksa sesuai user yg login
+      phone: "-",
+      address: "-",
+      photo: "https://via.placeholder.com/160"
+    };
+
+    // view mode
+    viewName.textContent  = data.full_name;
+    viewEmail.textContent = data.email;
+    viewPhone.textContent = data.phone;
+    viewAddr.textContent  = data.address;
+    viewPhoto.src         = data.photo;
+
+    // edit mode
+    inputName.value  = data.full_name;
+    inputEmail.value = data.email;
+    inputPhone.value = data.phone;
+    inputAddr.value  = data.address;
+    photoPreview.src = data.photo;
+  }
+
+  loadProfile();
+
+  // Switch to edit mode
+  editBtn.addEventListener("click", () => {
+    viewMode.classList.add("hidden");
+    editMode.classList.remove("hidden");
+    successAlert.classList.add("hidden");
+  });
+
+  // Cancel edit
+  cancelBtn.addEventListener("click", () => {
+    editMode.classList.add("hidden");
+    viewMode.classList.remove("hidden");
+    loadProfile();
+  });
+
+  // Photo preview
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoPreview.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Save profile
+editMode.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const profile = {
+    full_name: inputName.value,
+    email: activeUser,
+    phone: inputPhone.value,
+    address: inputAddr.value,
+    photo: photoPreview.src
+  };
+
+  // ✅ 1) simpan profile per user
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+
+  // ✅ 2) update session user
+  const sessionUser = JSON.parse(localStorage.getItem("user"));
+  if (sessionUser && sessionUser.email === activeUser) {
+    sessionUser.name = profile.full_name;
+    localStorage.setItem("user", JSON.stringify(sessionUser));
+  }
+
+  // ✅ 3) update master users list
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  users = users.map(u => {
+    if (u.email === activeUser) return { ...u, name: profile.full_name };
+    return u;
+  });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  loadProfile();
+
+  editMode.classList.add("hidden");
+  viewMode.classList.remove("hidden");
+
+  successAlert.classList.remove("hidden");
+});
+
+
+  // Logout
+logoutBtn.addEventListener("click", () => {
+  localStorage.removeItem("isLoggedIn");
+  localStorage.removeItem("activeUser");
+  localStorage.removeItem("role");
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+
+  alert("Logout successful 👋");
+  window.location.href = "./login.html";
+});
+
+</script>
+
+</body>
+</html>

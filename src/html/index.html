@@ -8,61 +8,21 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="../css/main.css">
   <!-- jQuery (untuk fetch.js) -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- Script untuk fetch API -->
-  <script src="../fetch.js" defer></script>
+  <!-- JS FILE -->
+  
+  <script type="module" src="../js/navbar.js"></script>
+
+  <script src="../js/product.js" defer></script>
 </head>
-<body class="min-h-screen font-['Cormorant']">
 
-  <!-- Header -->
-  <header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="container mx-auto px-2 py-4">
-      <div class="flex items-center justify-between">
-        <!-- Logo -->
-        <div class="flex items-center">
-          <img 
-            src="../LOGO/logo_2.png" 
-            alt="Logo DMC" 
-            class="w-[150px] h-[50px] -ml-2"
-          />
-
-        </div>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center space-x-8">
-          <a href="#home" class="text-gray-800 hover:text-pink-600 transition-colors">Home</a>
-          <a href="#about" class="text-gray-800 hover:text-pink-600 transition-colors">About</a>
-          <a href="#products" class="text-gray-800 hover:text-pink-600 transition-colors">Products</a>
-          <a href="#services" class="text-gray-800 hover:text-pink-600 transition-colors">Services</a>
-          <a href="#testimonials" class="text-gray-800 hover:text-pink-600 transition-colors">Testimonials</a>
-          <a href="#contact" class="text-gray-800 hover:text-pink-600 transition-colors">Contact</a>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <button id="menuBtn" class="md:hidden text-gray-800">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Navigation -->
-      <nav id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-300">
-        <div class="flex flex-col space-y-3 pt-4">
-          <a href="#home" class="text-gray-800 hover:text-pink-600 transition-colors">Home</a>
-          <a href="#about" class="text-gray-800 hover:text-pink-600 transition-colors">About</a>
-          <a href="#products" class="text-gray-800 hover:text-pink-600 transition-colors">Products</a>
-          <a href="#services" class="text-gray-800 hover:text-pink-600 transition-colors">Services</a>
-          <a href="#testimonials" class="text-gray-800 hover:text-pink-600 transition-colors">Testimonials</a>
-          <a href="#contact" class="text-gray-800 hover:text-pink-600 transition-colors">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
+<body class="min-h-screen font-['Cormorant']"></body>
+  <div id="header"></div>
+  <script>
+    $("#header").load("../partials/header.html");
+  </script>
   <!-- Hero Section -->
   <section 
     id="home" 
@@ -153,32 +113,11 @@
       View All Products
     </button>
   </div>
-
-  <script>
-    document.getElementById("viewAllBtn").addEventListener("click", () => {
-      window.location.href = "./products.html"; // sesuai nama file kamu
-    });
-  </script>
-
-
-
-    <!-- Container produk hasil fetch -->
-    <div id="apiProducts" class="grid md:grid-cols-3 gap-8 mt-12"></div>
   </div>
 </section>
 
   <!-- Script Format Harga -->
-  <script>
-    document.querySelectorAll('.price').forEach(el => {
-      let value = parseInt(el.getAttribute('data-price'));
-      el.textContent = new Intl.NumberFormat('id-ID', { 
-        style: 'currency', 
-        currency: 'IDR', 
-        minimumFractionDigits: 0 
-      }).format(value);
-    });
-  </script>
-
+  
   <!-- Services Section -->
   <section id="services" class="py-20">
     <div class="container mx-auto px-4">
@@ -349,15 +288,9 @@
       © 2025 D'MARR & CO. All rights reserved.
     </div>
   </footer>
+ 
 
-  <!-- Script Mobile Menu -->
-  <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
 
-    menuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-    });
-  </script>
+  
 </body>
 </html>

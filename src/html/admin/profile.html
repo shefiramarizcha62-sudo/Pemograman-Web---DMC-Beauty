@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Profile | DMC</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/main.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Admin Navbar JS -->
+  <script type="module" src="../../js/admin/navbar-admin.js"></script>
+</head>
+
+<body class="min-h-screen font-['Cormorant'] bg-pink-50">
+
+  <!-- ✅ HEADER ADMIN -->
+  <div id="header-admin"></div>
+  <script>
+    $("#header-admin").load("../../partials/header-admin.html");
+  </script>
+
+  <!-- ✅ GUARD ADMIN -->
+  <script type="module">
+    import { requireAdmin } from "../../js/guard.js";
+    requireAdmin();
+  </script>
+
+  <!-- ✅ PROFILE CONTENT (SAMA DENGAN USER PROFILE) -->
+  <div
+    class="min-h-screen relative bg-cover bg-center"
+    style="background-image: url('../../LOGO/Back_prof.jpeg');"
+  >
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-100/80 to-rose-100/60"></div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10">
+
+      <div class="bg-white/95 backdrop-blur w-full max-w-5xl p-8 rounded-2xl shadow-xl">
+
+        <h1 class="text-3xl font-bold mb-8 text-center text-pink-700">
+          Admin Profile
+        </h1>
+
+        <!-- SUCCESS ALERT -->
+        <div id="successAlert"
+            class="hidden mb-6 flex items-center justify-between
+                    bg-green-100 border border-green-200 text-green-700
+                    px-4 py-3 rounded-lg">
+          <span>Profile updated successfully ✅</span>
+          <button onclick="this.parentElement.classList.add('hidden')">
+            ✕
+          </button>
+        </div>
+
+        <!-- ================= VIEW MODE ================= -->
+        <div id="viewMode" class="grid md:grid-cols-3 gap-8">
+
+          <!-- LEFT: PHOTO -->
+          <div class="flex flex-col items-center">
+            <img
+              id="view_photo"
+              src="https://via.placeholder.com/160"
+              class="w-40 h-40 object-cover rounded-xl border mb-4 shadow"
+            />
+            <!-- badge -->
+            <span class="px-3 py-1 rounded-full text-sm bg-purple-100 text-purple-800">
+              <i class="fa-solid fa-crown mr-1"></i> Admin
+            </span>
+          </div>
+
+          <!-- RIGHT: VIEW INFO -->
+          <div class="md:col-span-2 space-y-5">
+
+            <div>
+              <p class="text-sm text-gray-500">Full Name</p>
+              <p id="view_name" class="font-medium text-gray-800"></p>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Email</p>
+              <p id="view_email" class="font-medium text-gray-800"></p>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Phone Number</p>
+              <p id="view_phone" class="font-medium text-gray-800"></p>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Address</p>
+              <p id="view_address" class="font-medium text-gray-800"></p>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+              <button
+                id="editBtn"
+                class="w-full bg-pink-600 text-white py-3 rounded-lg
+                      hover:bg-pink-700 transition font-medium"
+              >
+                Edit Profile
+              </button>
+
+              <button
+                id="logoutBtn"
+                class="w-full border border-red-400 text-red-600 py-3 rounded-lg
+                      hover:bg-red-50 transition font-medium"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= EDIT MODE ================= -->
+        <form id="editMode" class="hidden grid md:grid-cols-3 gap-8">
+
+          <!-- LEFT: PHOTO EDIT -->
+          <div class="flex flex-col items-center">
+            <img
+              id="photoPreview"
+              src="https://via.placeholder.com/160"
+              class="w-40 h-40 object-cover rounded-xl border mb-4 shadow"
+            />
+
+            <label class="text-sm text-blue-600 cursor-pointer hover:underline">
+              Change Profile Photo
+              <input
+                id="photoInput"
+                type="file"
+                accept="image/*"
+                class="hidden"
+              />
+            </label>
+          </div>
+
+          <!-- RIGHT: FORM -->
+          <div class="md:col-span-2 space-y-4">
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Full Name
+              </label>
+              <input
+                id="full_name"
+                type="text"
+                class="w-full mt-1 px-4 py-2 border rounded-lg
+                      focus:ring-2 focus:ring-pink-400 outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                disabled
+                class="w-full mt-1 px-4 py-2 border rounded-lg
+                      bg-gray-100 text-gray-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Phone Number
+              </label>
+              <input
+                id="phone"
+                type="text"
+                class="w-full mt-1 px-4 py-2 border rounded-lg
+                      focus:ring-2 focus:ring-pink-400 outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Address
+              </label>
+              <textarea
+                id="address"
+                rows="3"
+                class="w-full mt-1 px-4 py-2 border rounded-lg
+                      focus:ring-2 focus:ring-pink-400 outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+              <button
+                type="submit"
+                class="w-full bg-pink-600 text-white py-3 rounded-lg
+                      hover:bg-pink-700 transition font-medium"
+              >
+                Save Changes
+              </button>
+
+              <button
+                type="button"
+                id="cancelEdit"
+                class="w-full border border-gray-400 py-3 rounded-lg
+                      hover:bg-gray-100 transition font-medium"
+              >
+                Cancel
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ SCRIPT PROFILE LOGIC -->
+  <script>
+    const activeUser = localStorage.getItem("activeUser");
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const role = localStorage.getItem("role");
+
+    if (!activeUser || !isLoggedIn || role !== "admin") {
+      alert("Akses ditolak! Halaman ini khusus admin.");
+      window.location.href = "../login.html";
+    }
+
+    const STORAGE_KEY = `user_profile_${activeUser}`;
+
+    const viewMode = document.getElementById("viewMode");
+    const editMode = document.getElementById("editMode");
+    const editBtn = document.getElementById("editBtn");
+    const cancelBtn = document.getElementById("cancelEdit");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const successAlert = document.getElementById("successAlert");
+
+    const viewName = document.getElementById("view_name");
+    const viewEmail = document.getElementById("view_email");
+    const viewPhone = document.getElementById("view_phone");
+    const viewAddr = document.getElementById("view_address");
+    const viewPhoto = document.getElementById("view_photo");
+
+    const inputName = document.getElementById("full_name");
+    const inputEmail = document.getElementById("email");
+    const inputPhone = document.getElementById("phone");
+    const inputAddr = document.getElementById("address");
+
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+
+    function loadProfile() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+        full_name: "Admin Demo",
+        email: activeUser,
+        phone: "-",
+        address: "-",
+        photo: "https://via.placeholder.com/160"
+      };
+
+      viewName.textContent = data.full_name;
+      viewEmail.textContent = data.email;
+      viewPhone.textContent = data.phone;
+      viewAddr.textContent = data.address;
+      viewPhoto.src = data.photo;
+
+      inputName.value = data.full_name;
+      inputEmail.value = data.email;
+      inputPhone.value = data.phone;
+      inputAddr.value = data.address;
+      photoPreview.src = data.photo;
+    }
+
+    loadProfile();
+
+    editBtn.addEventListener("click", () => {
+      viewMode.classList.add("hidden");
+      editMode.classList.remove("hidden");
+      successAlert.classList.add("hidden");
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      editMode.classList.add("hidden");
+      viewMode.classList.remove("hidden");
+      loadProfile();
+    });
+
+    // Photo preview
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoPreview.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ✅ SAVE (sinkronkan ke "user" & "users")
+    editMode.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const profile = {
+        full_name: inputName.value,
+        email: activeUser,
+        phone: inputPhone.value,
+        address: inputAddr.value,
+        photo: photoPreview.src
+      };
+
+      // 1) save profile key
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+
+      // 2) update session user
+      const sessionUser = JSON.parse(localStorage.getItem("user"));
+      if (sessionUser && sessionUser.email === activeUser) {
+        sessionUser.name = profile.full_name;
+        localStorage.setItem("user", JSON.stringify(sessionUser));
+      }
+
+      // 3) update master users list
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      users = users.map(u => {
+        if (u.email === activeUser) return { ...u, name: profile.full_name };
+        return u;
+      });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      loadProfile();
+
+      editMode.classList.add("hidden");
+      viewMode.classList.remove("hidden");
+      successAlert.classList.remove("hidden");
+    });
+
+    // ✅ logout
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("activeUser");
+      localStorage.removeItem("role");
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      alert("Logout successful 👋");
+      window.location.href = "../login.html";
+    });
+  </script>
+
+</body>
+</html>

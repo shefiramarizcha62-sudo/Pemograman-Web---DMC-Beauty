@@ -3,20 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Products</title>
+  <title>All Products | DMC</title>
+
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- jQuery -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
+
 <body class="min-h-screen bg-pink-50 font-['Cormorant']">
+
+  <!-- HEADER -->
+  <div id="header-shop"></div>
+
+  <!-- CONTENT -->
   <section class="py-20">
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
         ALL PRODUCTS
       </h2>
+
       <div id="apiProducts" class="grid md:grid-cols-3 gap-8"></div>
     </div>
   </section>
 
+  <!-- ✅ STEP 1: utils.js -->
+  <script type="module">
+    import { generatePrice } from "../js/utils.js";
+    window.generatePrice = generatePrice;
+  </script>
+
+  <!-- ✅ STEP 2: fetch products -->
   <script src="../js/fetch.js"></script>
+
+  <!-- NAVBAR -->
+  <script type="module" src="../js/navbar-shop.js"></script>
+
+  <!-- AUTH GUARD -->
+  <script type="module">
+    import { protectPage } from "../js/guard.js";
+    protectPage();
+  </script>
+
 </body>
 </html>

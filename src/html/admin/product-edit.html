@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Product | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main.css">
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script type="module" src="../../js/admin/navbar-admin.js"></script>
+</head>
+
+<body class="min-h-screen font-['Cormorant'] bg-pink-50">
+
+  <div id="header-admin"></div>
+  <script>
+    $("#header-admin").load("../../partials/header-admin.html");
+  </script>
+
+  <script type="module">
+    import { requireAdmin } from "../../js/guard.js";
+    requireAdmin();
+  </script>
+
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <div class="bg-white p-8 rounded-2xl shadow-md border border-pink-100">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Edit Product</h1>
+
+        <form id="productForm" class="space-y-4">
+          <input type="hidden" id="productId" />
+
+          <!-- sama persis form add -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <input id="productName" type="text" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none"/>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Brand</label>
+            <input id="productBrand" type="text" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none"/>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <select id="productCategory" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none">
+              <option value="">Select Category</option>
+              <option value="Skincare">Skincare</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Fragrance">Fragrance</option>
+              <option value="Hair Care">Hair Care</option>
+              <option value="Body Care">Body Care</option>
+              <option value="Tools">Tools</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <textarea id="productDescription" rows="3" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Price (Rp)</label>
+            <input id="productPrice" type="number" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none"/>
+          </div>
+
+          <!-- ✅ IMAGE UPLOAD + PREVIEW -->
+<div>
+  <label class="block text-sm font-medium text-gray-700 mb-2">
+    Product Image
+  </label>
+
+  <!-- Preview -->
+  <div class="flex items-center gap-4">
+    <img
+      id="imagePreview"
+      src="https://via.placeholder.com/120"
+      class="w-28 h-28 object-cover rounded-xl border shadow"
+      alt="Preview"
+    />
+
+    <div>
+      <label
+        class="inline-block text-sm text-blue-600 cursor-pointer hover:underline"
+      >
+        Upload Image
+        <input
+          id="productImageFile"
+          type="file"
+          accept="image/*"
+          class="hidden"
+        />
+      </label>
+
+      <p class="text-xs text-gray-500 mt-2">
+        JPG/PNG up to ~1MB (localStorage limit)
+      </p>
+    </div>
+  </div>
+
+  <!-- Hidden field untuk simpan base64 -->
+  <input type="hidden" id="productImage" />
+</div>
+
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+            <select id="productStatus" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="flex gap-4 pt-4">
+            <button type="submit"
+              class="flex-1 bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-xl transition">
+              Save Changes
+            </button>
+
+            <a href="products.html"
+              class="flex-1 border border-gray-400 text-gray-700 py-3 rounded-xl text-center hover:bg-gray-100 transition">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="../../js/admin/product-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+    <!-- ✅ LOGO IMAGE -->
+    <a href="../index.html" class="flex items-center gap-3">
+      <img
+        src="../../LOGO/logo_2.png"
+        alt="Logo DMC"
+        class="w-[150px] h-[50px] object-contain"
+      />
+    </a>
+
+    <!-- ✅ NAV -->
+    <nav class="space-x-6 flex items-center text-sm font-medium">
+
+      <!-- kasih class nav-link biar bisa auto aktif -->
+      <a href="dashboard.html" class="nav-link text-gray-700 hover:text-pink-600 transition">
+        Dashboard
+      </a>
+
+      <a href="products.html" class="nav-link text-gray-700 hover:text-pink-600 transition">
+        Products
+      </a>
+
+      <a href="users.html" class="nav-link text-gray-700 hover:text-pink-600 transition">
+        Users
+      </a>
+
+      <a href="profile.html" class="nav-link text-gray-700 hover:text-pink-600 transition">
+        Profile
+      </a>
+
+      <button id="logoutBtn" class="text-red-500 hover:text-red-700 transition font-semibold">
+        Logout
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ✅ ACTIVE LINK HIGHLIGHT (AUTO) -->
+<script>
+  const currentPage = window.location.pathname.split("/").pop();
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    const href = link.getAttribute("href");
+
+    if (href === currentPage) {
+      link.classList.remove("text-gray-700");
+      link.classList.add("text-pink-600", "font-semibold");
+    }
+  });
+</script>

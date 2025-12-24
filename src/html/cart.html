@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart | DMC</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+
+<body class="bg-pink-50 min-h-screen font-['Cormorant'] pb-32">
+
+  <!-- HEADER -->
+  <div id="header-shop"></div>
+
+  <!-- CART CONTENT -->
+  <section class="container mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-6">Your Cart</h1>
+
+    <!-- SELECT ALL AND DELETE SELECTED -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <input type="checkbox" id="selectAll" class="w-4 h-4" checked />
+        <label for="selectAll" class="text-sm text-gray-700">
+          Select all items
+        </label>
+      </div>
+      <button
+        id="deleteSelectedBtn"
+        class="text-red-500 hover:text-red-700 transition text-sm hidden"
+      >
+        <i class="fa-solid fa-trash"></i> Delete Selected
+      </button>
+    </div>
+
+    <!-- CART ITEMS -->
+    <div id="cartItems" class="space-y-4"></div>
+  </section>
+
+  <!-- FOOTER CHECKOUT -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-white border-t shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div>
+        <p class="text-sm text-gray-500">
+          Selected Items: <span id="selectedCount">0</span>
+        </p>
+        <p class="text-xl font-bold text-pink-600" id="totalPrice">
+          Rp 0
+        </p>
+      </div>
+
+      <button
+        id="checkoutBtn"
+        class="bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 rounded-lg"
+      >
+        Checkout
+      </button>
+    </div>
+  </footer>
+
+  <!-- CART LOGIC -->
+  <script type="module">
+    import { getCart, removeFromCart, updateCartBadge } from "../js/cart.js";
+
+    const cartContainer = document.getElementById("cartItems");
+    const selectAllEl = document.getElementById("selectAll");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const selectedCountEl = document.getElementById("selectedCount");
+    const deleteSelectedBtn = document.getElementById("deleteSelectedBtn");
+
+    let cart = getCart();
+    updateCartBadge();
+
+    // Event listener for shop search
+    document.addEventListener("shop-search", (e) => {
+      const keyword = e.detail.toLowerCase();
+      const filtered = cart.filter(item =>
+        item.name.toLowerCase().includes(keyword)
+      );
+      renderCart(filtered);
+    });
+
+    // Event listener for delete selected button
+    deleteSelectedBtn.addEventListener("click", () => {
+      const hasSelected = cart.some(item => item.selected);
+      if (!hasSelected) {
+        alert("No items selected");
+        return;
+      }
+      if (!confirm("Delete all selected items?")) return;
+      cart = cart.filter(item => !item.selected);
+      localStorage.setItem("cartItems", JSON.stringify(cart));
+      updateCartBadge();
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <p class="text-gray-500 text-center">Your cart is empty.</p>
+        `;
+        selectAllEl.checked = false;
+      } else {
+        renderCart();
+        syncSelectAll();
+      }
+      updateFooter();
+    });
+
+    // Ensure each item has selected (default true), and normalize price/qty
+    cart = cart.map(item => ({
+      ...item,
+      selected: item.selected ?? true,
+      price: Number(item.price || 0),
+      qty: Number(item.qty || 1),
+    }));
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = `
+        <p class="text-gray-500 text-center">Your cart is empty.</p>
+      `;
+      selectAllEl.checked = false;
+      updateFooter();
+    } else {
+      renderCart();
+      syncSelectAll();
+      updateFooter();
+    }
+
+    function renderCart(items = cart) {
+      cartContainer.innerHTML = "";
+      if (items.length === 0) {
+        cartContainer.innerHTML = `
+          <p class="text-gray-500 text-center">No items found.</p>
+        `;
+        return;
+      }
+      items.forEach(item => {
+        cartContainer.innerHTML += `
+          <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <input
+                type="checkbox"
+                class="cart-check w-4 h-4"
+                data-code="${item.code}"
+                ${item.selected ? "checked" : ""}
+              />
+              <img src="${item.image}" class="w-20 h-20 object-cover rounded" />
+              <div>
+                <h3 class="font-semibold">${item.name}</h3>
+                <div class="flex items-center gap-2 mt-1">
+                  <button
+                    class="qty-minus px-2 py-1 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded"
+                    data-code="${item.code}"
+                  >
+                    −
+                  </button>
+                  <span class="font-semibold">${item.qty}</span>
+                  <button
+                    class="qty-plus px-2 py-1 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded"
+                    data-code="${item.code}"
+                  >
+                    +
+                  </button>
+                </div>
+                <p class="text-pink-600 font-semibold">
+                  Rp ${(item.price * item.qty).toLocaleString("id-ID")}
+                </p>
+              </div>
+            </div>
+            <button
+              class="text-red-500 hover:text-red-700 transition"
+              data-remove="${item.code}"
+              title="Remove item"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+      });
+      bindEvents(); // This is required
+    }
+
+    function bindEvents() {
+      // Checkbox for individual items
+      document.querySelectorAll(".cart-check").forEach(checkbox => {
+        checkbox.addEventListener("change", () => {
+          const code = checkbox.dataset.code;
+          cart = cart.map(item =>
+            item.code === code ? { ...item, selected: checkbox.checked } : item
+          );
+          localStorage.setItem("cartItems", JSON.stringify(cart));
+          syncSelectAll();
+          updateFooter();
+        });
+      });
+
+      // Remove single item
+      document.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.remove;
+          cart = cart.filter(item => item.code !== code);
+          localStorage.setItem("cartItems", JSON.stringify(cart));
+          updateCartBadge();
+          if (cart.length === 0) {
+            cartContainer.innerHTML = `
+              <p class="text-gray-500 text-center">Your cart is empty.</p>
+            `;
+            selectAllEl.checked = false;
+          } else {
+            renderCart();
+            syncSelectAll();
+          }
+          updateFooter();
+        });
+      });
+
+      // Qty minus
+      document.querySelectorAll(".qty-minus").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.code;
+          cart = cart.map(item =>
+            item.code === code && item.qty > 1
+              ? { ...item, qty: item.qty - 1 }
+              : item
+          );
+          localStorage.setItem("cartItems", JSON.stringify(cart));
+          renderCart();
+          syncSelectAll();
+          updateFooter();
+          updateCartBadge();
+        });
+      });
+
+      // Qty plus
+      document.querySelectorAll(".qty-plus").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.code;
+          cart = cart.map(item =>
+            item.code === code ? { ...item, qty: item.qty + 1 } : item
+          );
+          localStorage.setItem("cartItems", JSON.stringify(cart));
+          renderCart();
+          syncSelectAll();
+          updateFooter();
+          updateCartBadge();
+        });
+      });
+
+      // Select all
+      selectAllEl.addEventListener("change", () => {
+        cart = cart.map(item => ({ ...item, selected: selectAllEl.checked }));
+        localStorage.setItem("cartItems", JSON.stringify(cart));
+        renderCart();
+        updateFooter();
+      });
+    }
+
+    function syncSelectAll() {
+      const allSelected = cart.length > 0 && cart.every(i => i.selected);
+      selectAllEl.checked = allSelected;
+    }
+
+    function updateFooter() {
+      let total = 0;
+      let selectedQty = 0;
+      cart.forEach(item => {
+        if (item.selected) {
+          total += item.price * item.qty;
+          selectedQty += item.qty;
+        }
+      });
+      selectedCountEl.textContent = selectedQty;
+      totalPriceEl.textContent = `Rp ${total.toLocaleString("id-ID")}`;
+
+      // Update delete button visibility
+      updateDeleteButtonVisibility();
+    }
+
+    function updateDeleteButtonVisibility() {
+      const hasSelected = cart.some(item => item.selected);
+      if (hasSelected) {
+        deleteSelectedBtn.classList.remove("hidden");
+      } else {
+        deleteSelectedBtn.classList.add("hidden");
+      }
+    }
+  </script>
+
+  <!-- NAVBAR -->
+  <script type="module" src="../js/navbar-shop.js"></script>
+
+  <!-- AUTH GUARD -->
+  <script type="module">
+    import { protectPage } from "../js/guard.js";
+    protectPage();
+  </script>
+
+</body>
+</html>
